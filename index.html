@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  </head>
+  <body>
+    <nav class="sticky-nav">
+      <div class="nav-container">
+        <div class="nav-logo">📅 TaskFlow</div>
+        <div class="week-tabs" id="weekTabs">
+          <button class="day-tab" data-day="Sunday">Sun</button>
+          <button class="day-tab" data-day="Monday">Mon</button>
+          <button class="day-tab" data-day="Tuesday">Tue</button>
+          <button class="day-tab" data-day="Wednesday">Wed</button>
+          <button class="day-tab" data-day="Thursday">Thu</button>
+          <button class="day-tab" data-day="Friday">Fri</button>
+          <button class="day-tab" data-day="Saturday">Sat</button>
+          <div class="tab-indicator"></div>
+        </div>
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Toggle Dark Mode"
+        >
+          🌙
+        </button>
+      </div>
+    </nav>
+
+    <main class="app-container">
+      <section class="task-input-section">
+        <form id="taskForm" class="task-form">
+          <div class="form-group">
+            <input
+              type="text"
+              id="taskTitle"
+              placeholder="What needs to be done?"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <input
+                type="text"
+                id="taskDesc"
+                placeholder="Description (optional)"
+              />
+            </div>
+            <div class="form-group">
+              <input type="date" id="taskDate" required />
+            </div>
+            <div class="form-group">
+              <select id="taskDay">
+                <option value="Sunday">Sunday</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="add-task-btn">
+            <span>+</span> Add Task
+          </button>
+        </form>
+      </section>
+
+      <section class="tasks-display">
+        <header class="day-header">
+          <h2 id="currentDayTitle">Today's Tasks</h2>
+          <span id="taskCount" class="task-count">0 tasks</span>
+        </header>
+
+        <div id="pendingTasksSection">
+          <h3 class="section-title">To Do</h3>
+          <div class="tasks-container" id="pendingTasksContainer">
+            <!-- Pending tasks injected here -->
+          </div>
+        </div>
+
+        <div id="completedTasksSection" class="mt-4">
+          <h3 class="section-title">Completed</h3>
+          <div class="tasks-container" id="completedTasksContainer">
+            <!-- Completed tasks injected here -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
